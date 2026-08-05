@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sakura Reels — لوحة التحكم</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-category="__admin__">
+
+<div class="bg-glow"></div>
+<div class="stars" id="stars"></div>
+
+<header>
+  <nav>
+    <div class="logo"><span class="logo-petal">🌸</span>Sakura Reels</div>
+    <ul class="nav-links">
+      <li><a href="index.html#library">المكتبة</a></li>
+      <li><a href="favorites.html">المفضلة</a></li>
+    </ul>
+    <div id="authBox" class="auth-box"></div>
+  </nav>
+</header>
+
+<main>
+  <section class="wrap" style="padding-top:50px">
+    <div class="section-head reveal">
+      <h2>🔐 لوحة تحكم الأدمن</h2>
+    </div>
+
+    <div id="adminGate" class="upload-note">جاري التحقق من صلاحيتك...</div>
+
+    <div id="adminPanel" style="display:none">
+      <div class="admin-form-card reveal">
+        <h3 id="formTitle">إضافة فيديو جديد</h3>
+        <form id="videoForm" class="admin-form">
+          <div class="admin-field">
+            <label>ID فريد (إنجليزي، بدون مسافات)</label>
+            <input name="id" required placeholder="مثال: sl8">
+          </div>
+          <div class="admin-field">
+            <label>العنوان</label>
+            <input name="title" required placeholder="مثال: Solo Leveling - الحلقة 8">
+          </div>
+          <div class="admin-field">
+            <label>الوصف</label>
+            <input name="desc" placeholder="وصف قصير">
+          </div>
+          <div class="admin-field">
+            <label>المدة</label>
+            <input name="duration" placeholder="مثال: 05:08">
+          </div>
+          <div class="admin-field">
+            <label>عدد المشاهدات (نص للعرض)</label>
+            <input name="views" placeholder="مثال: 2.4K">
+          </div>
+          <div class="admin-field">
+            <label>التصنيف (لازم يطابق data-category بتاع الصفحة حرفيًا)</label>
+            <input name="tag" required placeholder="مثال: Solo Leveling">
+          </div>
+          <div class="admin-field">
+            <label>رابط الفيديو (Google Drive أو رابط mp4 مباشر)</label>
+            <input name="video" required placeholder="https://...">
+          </div>
+          <div class="admin-field">
+            <label>صورة الغلاف (اسم ملف داخل images/ أو رابط مباشر)</label>
+            <input name="image" placeholder="مثال: download.jpg">
+          </div>
+          <div class="admin-form-actions">
+            <button type="submit" class="btn btn-primary">حفظ</button>
+            <button type="button" id="cancelEdit" class="btn btn-outline" style="display:none">إلغاء التعديل</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="admin-table-card reveal">
+        <h3>الفيديوهات المضافة من لوحة التحكم</h3>
+        <table class="admin-table">
+          <thead><tr><th>العنوان</th><th>التصنيف</th><th>إجراءات</th></tr></thead>
+          <tbody id="videosTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>© 2026 Sakura Reels</span>
+  </div>
+</footer>
+
+<script type="module" src="auth.js"></script>
+<script type="module" src="admin.js"></script>
+</body>
+</html>

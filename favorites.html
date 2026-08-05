@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sakura Reels — المفضلة</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-category="__favorites__">
+
+<div class="bg-glow"></div>
+<div class="stars" id="stars"></div>
+<div class="petals" id="petals"></div>
+
+<header>
+  <nav>
+    <div class="logo"><span class="logo-petal">🌸</span>Sakura Reels</div>
+    <div class="search-box">
+      <span class="icon icon-search" aria-hidden="true"></span>
+      <input type="text" id="searchInput" placeholder="ابحث عن فيديو...">
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html#library">المكتبة</a></li>
+      <li><a href="favorites.html">المفضلة</a></li>
+      <li class="admin-only" style="display:none"><a href="admin.html">لوحة التحكم</a></li>
+    </ul>
+    <div id="authBox" class="auth-box"></div>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">💗 <b>مساحتك الخاصة</b></div>
+      <h1>فيديوهاتك <span class="grad">المفضلة</span></h1>
+      <p>كل الفيديوهات اللي ضغطت عليها ♥ هتلاقيها هنا، محفوظة على الجهاز ده.</p>
+    </div>
+  </section>
+
+  <section id="library" class="wrap">
+    <div class="section-head reveal">
+      <h2>المفضلة</h2>
+      <span id="videoCount"></span>
+    </div>
+
+    <div class="video-grid" id="videoGrid"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>© 2026 Sakura Reels</span>
+    <span>تصميم مستوحى من الأنمي — الصور كلها أصلية وغير محمية بحقوق نشر</span>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="modalTitle">عنوان الفيديو</h3>
+      <div class="modal-head-actions">
+        <button class="fav-heart modal-fav-btn" id="modalFav" title="أضف للمفضلة" type="button"><span class="icon icon-heart" aria-hidden="true"></span></button>
+        <div class="modal-close" id="modalClose"><span class="icon icon-close" aria-hidden="true"></span></div>
+      </div>
+    </div>
+    <video id="modalVideo" controls>
+      <source src="" type="video/mp4">
+      متصفحك لا يدعم عرض الفيديو.
+    </video>
+    <iframe id="modalIframe" style="display:none" allow="autoplay; fullscreen" allowfullscreen frameborder="0"></iframe>
+    <div class="modal-desc" id="modalDesc">وصف الفيديو هيظهر هنا.</div>
+
+    <div class="comments-section">
+      <div class="comments-head">
+        <h4>التعليقات والتقييمات</h4>
+        <div id="commentsAvg"></div>
+      </div>
+      <form id="commentForm" class="comment-form auth-required">
+        <div class="star-rating">
+          <span class="star filled" data-val="1"><span class="icon icon-star" aria-hidden="true"></span></span>
+          <span class="star filled" data-val="2"><span class="icon icon-star" aria-hidden="true"></span></span>
+          <span class="star filled" data-val="3"><span class="icon icon-star" aria-hidden="true"></span></span>
+          <span class="star filled" data-val="4"><span class="icon icon-star" aria-hidden="true"></span></span>
+          <span class="star filled" data-val="5"><span class="icon icon-star" aria-hidden="true"></span></span>
+        </div>
+        <textarea rows="2" placeholder="اكتب تعليقك... (لازم تسجل دخول الأول)"></textarea>
+        <button type="submit" class="btn btn-primary">تعليق</button>
+      </form>
+      <div id="commentsList" class="comments-list"></div>
+    </div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script type="module" src="auth.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
