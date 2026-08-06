@@ -63,6 +63,24 @@ function driveEmbedUrl(url) {
   return id ? `https://drive.google.com/file/d/${id}/preview` : url;
 }
 
+// ---------- تصغير مشغل جوجل درايف بدل ما يتقطع شريط أيقوناته ----------
+// المشغل بيترسم دايمًا بعرض ثابت (DRIVE_IFRAME_W) وبعدين بيتصغّر كله
+// بـ scale() حسب عرض الحاوية الفعلي، عشان الأيقونات تفضل متناسقة ومحاذية
+// صح مهما كانت شاشة الهاتف ضيقة.
+const DRIVE_IFRAME_W = 640;
+const DRIVE_IFRAME_H = 360; // 16:9
+function fitDriveIframe() {
+  const wrap = document.getElementById('modalIframeWrap');
+  const iframe = document.getElementById('modalIframe');
+  if (!wrap || !iframe || wrap.style.display === 'none') return;
+  const w = wrap.clientWidth;
+  if (!w) return;
+  const scale = w / DRIVE_IFRAME_W;
+  iframe.style.transform = `scale(${scale})`;
+  wrap.style.height = Math.round(DRIVE_IFRAME_H * scale) + 'px';
+}
+window.addEventListener('resize', () => fitDriveIframe());
+
 // ---------- المفضلة ----------
 async function toggleFavorite(v, heartEl) {
   if (!currentUser) {
@@ -390,6 +408,7 @@ function openModal(v) {
   const overlay = document.getElementById('modalOverlay');
   const modalVideo = document.getElementById('modalVideo');
   const modalIframe = document.getElementById('modalIframe');
+  const modalIframeWrap = document.getElementById('modalIframeWrap');
   const modalTitle = document.getElementById('modalTitle');
   const modalDesc = document.getElementById('modalDesc');
   const modalFav = document.getElementById('modalFav');
@@ -415,10 +434,12 @@ function openModal(v) {
     // ملحوظة: مشغل Google Drive بيفتح جوه iframe منفصل بره سيطرتنا،
     // فمش هنقدر نتابع أو نحفظ نقطة التوقف بتاعته، لكن بيفتكر مكانه بنفسه غالبًا.
     modalIframe.src = driveEmbedUrl(v.video);
-    modalIframe.style.display = 'block';
+    if (modalIframeWrap) modalIframeWrap.style.display = 'block';
+    // بنستنى فريم واحد لحد ما الحاوية تاخد مساحتها الحقيقية قبل ما نحسب المقاس
+    requestAnimationFrame(() => requestAnimationFrame(fitDriveIframe));
   } else {
     modalIframe.src = '';
-    modalIframe.style.display = 'none';
+    if (modalIframeWrap) modalIframeWrap.style.display = 'none';
 
     modalVideo.style.display = 'block';
     modalVideo.pause();
@@ -438,6 +459,7 @@ function closeModal() {
   const overlay = document.getElementById('modalOverlay');
   const modalVideo = document.getElementById('modalVideo');
   const modalIframe = document.getElementById('modalIframe');
+  const modalIframeWrap = document.getElementById('modalIframeWrap');
   overlay.classList.remove('open');
 
   if (currentModalVideo && modalVideo.duration && !Number.isNaN(modalVideo.duration)) {
@@ -452,6 +474,7 @@ function closeModal() {
   modalVideo.load();
 
   modalIframe.src = '';
+  if (modalIframeWrap) modalIframeWrap.style.display = 'none';
   currentModalVideo = null;
   renderContinueRow();
   if (document.body.dataset.category === 'الكل') renderGrid();
