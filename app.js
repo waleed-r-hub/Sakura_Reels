@@ -541,3 +541,45 @@ document.addEventListener('DOMContentLoaded', async () => {
     document.querySelectorAll('.reveal:not(.video-card)').forEach(el => io.observe(el));
   }, 50);
 });
+
+
+// ---------- mobile hamburger menu ----------
+function initMobileMenu() {
+  const nav = document.querySelector('nav');
+  const navLinks = document.querySelector('.nav-links');
+  if (!nav || !navLinks || document.getElementById('mobileMenuBtn')) return;
+
+  const btn = document.createElement('button');
+  btn.id = 'mobileMenuBtn';
+  btn.className = 'mobile-menu-btn';
+  btn.setAttribute('aria-label', 'القائمة');
+  btn.innerHTML = '<span></span><span></span><span></span>';
+  btn.type = 'button';
+
+  // Insert before nav-links
+  nav.insertBefore(btn, navLinks);
+
+  btn.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('mobile-open');
+    btn.classList.toggle('open', open);
+  });
+
+  // Close menu when clicking a link
+  navLinks.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      navLinks.classList.remove('mobile-open');
+      btn.classList.remove('open');
+    });
+  });
+
+  // Close when clicking outside
+  document.addEventListener('click', (e) => {
+    if (!nav.contains(e.target) && navLinks.classList.contains('mobile-open')) {
+      navLinks.classList.remove('mobile-open');
+      btn.classList.remove('open');
+    }
+  });
+}
+
+// Run after a short delay to ensure DOM is ready
+setTimeout(initMobileMenu, 0);
